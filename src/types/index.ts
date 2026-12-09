@@ -5,7 +5,7 @@ export interface Project {
   techStack: string[];
   highlights: string[];
   featured?: boolean;
-  githubUrl: string;
+  githubUrl?: string;
   image: string;
-  demoUrl: string;
+  demoUrl?: string;
 }

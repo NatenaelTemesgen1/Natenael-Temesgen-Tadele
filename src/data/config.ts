@@ -1,7 +1,7 @@
 export const me = {
   name: "Natenael Temesgen",
   role: "Full-Stack Software Developer",
-  cvLink: "/Natenael_Temesgen_CV_only (1).pdf",
+  cvLink: "/Natenael_Temesgen_CV.pdf",
 
   description:
     "I design and build modern full-stack web applications that combine exceptional user experiences with robust backend systems. My focus is on creating scalable, maintainable, and high-performance software using modern JavaScript and TypeScript technologies.",

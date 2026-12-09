@@ -69,7 +69,7 @@ const About = () => {
                 with React and Next.js while building secure backend services using NestJS, Express.js, and PostgreSQL.
               </p>
               <p>
-                During my internship at IE Networks Solutions, I've been contributing to enterprise software by
+                At IE Networks Solutions, I've been contributing to enterprise software by
                 implementing real-world features, improving user experience, integrating REST APIs, and working within
                 Agile development workflows.
               </p>
