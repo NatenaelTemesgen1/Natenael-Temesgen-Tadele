@@ -38,9 +38,33 @@ html.light body {
   color: #0f172a;
 }
 
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #030712; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#22d3ee, #6366f1);
+  border-radius: 10px;
+}
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+}
+
+@keyframes gradient-pan {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent bg-linear-to-r from-cyan-400 via-indigo-500 to-pink-500;
+    background-size: 200% auto;
+    animation: gradient-pan 6s linear infinite;
   }
 
   html.light .text-gradient {

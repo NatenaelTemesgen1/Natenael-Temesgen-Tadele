@@ -15,7 +15,7 @@ const inputBase =
   'w-full rounded-2xl px-6 py-4 outline-none focus:ring-2 transition bg-white/5 border text-white light:bg-slate-50 light:text-slate-900 light:border-slate-200 light:placeholder:text-slate-400';
 
 const cardClass =
-  'bg-[#0b0f1a] rounded-3xl border border-white/5 light:bg-white light:border-slate-200 light:shadow-sm';
+  'bg-[#0b0f1a]/70 backdrop-blur-xl rounded-3xl border border-white/10 transition-colors hover:border-cyan-400/40 light:bg-white/80 light:border-slate-200 light:shadow-sm';
 
 const Contact = () => {
   const {
@@ -53,7 +53,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="pt-12 pb-24 md:pb-32 bg-slate-900 px-4 relative overflow-hidden light:bg-white"
+      className="pt-12 pb-24 md:pb-32 px-4 relative overflow-hidden"
     >
       <Toaster position="top-right" />
 

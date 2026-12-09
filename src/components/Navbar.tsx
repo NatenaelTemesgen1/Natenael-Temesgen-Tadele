@@ -5,6 +5,7 @@ import ThemeToggle from './ui/ThemeToggle';
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [active, setActive] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,6 +14,19 @@ const Navbar = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ['home', 'about', 'projects', 'skills', 'experience', 'contact'];
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   const navLinks = [
@@ -55,10 +69,10 @@ const Navbar = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="relative group text-slate-400 hover:text-white text-xs uppercase tracking-[0.2em] font-bold transition-colors light:text-slate-600 light:hover:text-slate-900"
+                  className={`relative group hover:text-white text-xs uppercase tracking-[0.2em] font-bold transition-colors light:hover:text-slate-900 ${active === link.href.slice(1) ? 'text-white light:text-slate-900' : 'text-slate-400 light:text-slate-600'}`}
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-linear-to-r from-cyan-400 to-indigo-500 transition-all duration-300 group-hover:w-full" />
+                  <span className={`absolute -bottom-1 left-0 h-0.5 bg-linear-to-r from-cyan-400 to-indigo-500 transition-all duration-300 group-hover:w-full ${active === link.href.slice(1) ? 'w-full' : 'w-0'}`} />
                 </a>
               ))}
             </div>

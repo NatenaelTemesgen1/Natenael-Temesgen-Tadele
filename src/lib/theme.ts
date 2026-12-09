@@ -10,7 +10,7 @@ export function getSavedTheme(): ThemeMode | null {
 }
 
 export function getCurrentTheme(): ThemeMode {
-  if (typeof document === 'undefined') return 'dark';
+  if (typeof document === 'undefined') return 'light';
   return document.documentElement.classList.contains('light') ? 'light' : 'dark';
 }
 
@@ -20,7 +20,7 @@ export function applyTheme(theme: ThemeMode) {
 }
 
 export function initTheme() {
-  applyTheme(getSavedTheme() ?? 'dark');
+  applyTheme(getSavedTheme() ?? 'light');
 }
 
 export function setTheme(theme: ThemeMode) {

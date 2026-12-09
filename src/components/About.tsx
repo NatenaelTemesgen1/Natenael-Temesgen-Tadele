@@ -1,7 +1,9 @@
-import { motion } from 'framer-motion';
 import { Download, Rocket, Target, Sprout } from 'lucide-react';
 import { me } from '../data/config';
 import TechBadge from './ui/TechBadge';
+import SectionHeading from './ui/SectionHeading';
+import Reveal from './ui/Reveal';
+import Tilt3D from './ui/Tilt3D';
 
 const currentFocusTech = [
   'Next.js 15',
@@ -32,33 +34,16 @@ const futureGoals = [
 ];
 
 const cardClass =
-  'bg-[#0b0f1a] p-6 md:p-8 rounded-3xl border border-white/5 light:bg-white light:border-slate-200 light:shadow-sm';
+  'bg-[#0b0f1a]/70 backdrop-blur-xl p-6 md:p-8 rounded-3xl border border-white/10 transition-colors hover:border-cyan-400/40 light:bg-white/80 light:border-slate-200 light:shadow-sm';
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-slate-900 px-4 overflow-hidden light:bg-white">
+    <section id="about" className="relative px-4 py-24 md:py-32">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="text-xs font-black text-cyan-400 uppercase tracking-[0.5em] mb-4 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)] light:text-cyan-600 light:drop-shadow-none">
-            About
-          </p>
-          <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter light:text-slate-900">
-            About <span className="text-gradient">Me</span>
-          </h2>
-        </motion.div>
+        <SectionHeading index="01" label="About" title="About" highlight="Me" />
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
+          <Reveal from="left" className="space-y-6">
             <div className="space-y-4 text-slate-300 leading-relaxed light:text-slate-600">
               <p>
                 I'm <span className="font-bold text-white light:text-slate-900">{me.name}</span>, a Full-Stack Software Developer
@@ -88,15 +73,10 @@ const About = () => {
                 <Download size={20} /> Download CV
               </a>
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-8"
-          >
-            <div className={cardClass}>
+          <Reveal from="right" delay={0.1} className="space-y-8">
+            <Tilt3D max={4} scale={1.01} className="rounded-3xl"><div className={`${cardClass} h-full`}>
               <div className="flex items-center gap-3 text-cyan-400 font-black mb-4 light:text-cyan-600">
                 <Rocket size={20} />
                 <h3 className="uppercase tracking-widest text-sm">Current Focus</h3>
@@ -113,8 +93,9 @@ const About = () => {
                 My goal is to create software that is scalable, secure, maintainable, and enjoyable to use.
               </p>
             </div>
+            </Tilt3D>
 
-            <div className={cardClass}>
+            <Tilt3D max={4} scale={1.01} className="rounded-3xl"><div className={`${cardClass} h-full`}>
               <div className="flex items-center gap-3 text-indigo-400 font-black mb-4 light:text-indigo-600">
                 <Target size={20} />
                 <h3 className="uppercase tracking-widest text-sm">Future Goal</h3>
@@ -132,6 +113,7 @@ const About = () => {
                 I believe great software is built through continuous learning, collaboration, and attention to detail.
               </p>
             </div>
+            </Tilt3D>
 
             <div className="bg-linear-to-r from-cyan-600/20 to-indigo-600/20 p-6 md:p-8 rounded-3xl border border-cyan-500/20 light:from-cyan-50 light:to-indigo-50 light:border-cyan-200">
               <div className="flex items-center gap-3 text-cyan-400 font-black mb-4 light:text-cyan-700">
@@ -147,7 +129,7 @@ const About = () => {
                 I'm committed to lifelong learning and continuously exploring better ways to build modern applications.
               </p>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

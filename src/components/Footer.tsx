@@ -9,7 +9,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-slate-900 text-slate-400 pt-20 pb-10 relative overflow-hidden light:bg-white light:text-slate-600 light:border-t light:border-slate-200">
+    <footer className="bg-slate-950/70 backdrop-blur-xl text-slate-400 pt-20 pb-10 relative overflow-hidden light:bg-white/80 light:text-slate-600 light:border-t light:border-slate-200">
       <div className="absolute top-0 left-0 w-full h-px bg-linear-to-r from-transparent via-cyan-500/50 to-transparent light:via-cyan-400/60" />
 
       <div className="max-w-7xl mx-auto px-4 relative z-10">
@@ -80,9 +80,6 @@ const Footer = () => {
 
         <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600 light:border-slate-200 light:text-slate-500">
           <p>© {currentYear} Natenael Temesgen</p>
-          <p className="flex items-center gap-2">
-            Built with <span className="text-pink-500">❤️</span> in Ethiopia
-          </p>
         </div>
       </div>
     </footer>
